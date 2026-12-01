@@ -324,11 +324,38 @@ function ClientCarousel({ industry }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeGalleryCategory, setActiveGalleryCategory] = useState('all')
+  const mainRef = useRef(null)
 
   const closeMenu = () => setMenuOpen(false)
   const visibleProjects = activeGalleryCategory === 'all'
     ? projects
     : projects.filter((project) => project.category === activeGalleryCategory)
+
+  useEffect(() => {
+    const main = mainRef.current
+    if (
+      !main
+      || !('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return
+
+    const sections = Array.from(main.children)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0, rootMargin: '0px 0px -48px 0px' })
+
+    sections.forEach((section) => {
+      section.classList.add('section-reveal')
+      observer.observe(section)
+    })
+
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <>
@@ -350,6 +377,7 @@ export default function App() {
 
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
           <a href="#about" onClick={closeMenu}>About us</a>
+          <a href="#leadership" onClick={closeMenu}>Leadership</a>
           <a href="#services" onClick={closeMenu}>What we do</a>
           <a href="#projects" onClick={closeMenu}>Projects</a>
           <a href="#clients" onClick={closeMenu}>Clients</a>
@@ -360,7 +388,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main>
+      <main ref={mainRef}>
         <section className="hero" id="home">
           <div className="hero-copy">
             <div className="eyebrow"><span /> The Iklaniaga promise</div>
@@ -424,7 +452,7 @@ export default function App() {
             <h2>Built on experience.<br /><span>Made to be seen.</span></h2>
             <div className="intro-aside">
               <p>
-                With more than 20 years in Kuala Lumpur&apos;s advertising industry,
+                With more than 40 years in Kuala Lumpur&apos;s advertising industry,
                 Iklaniaga Corporation Sdn Bhd delivers signage projects from
                 design and engineering drawings through supply, construction,
                 and installation. From commercial billboards and unipoles to
@@ -437,11 +465,35 @@ export default function App() {
           </div>
         </section>
 
+        <section className="leadership-section section-wrap" id="leadership">
+          <div className="leadership-portrait">
+            <img
+              src="/director-image.jpeg"
+              alt="Casey Cheng, Managing Director of Iklaniaga Corporation"
+              loading="lazy"
+            />
+          </div>
+          <div className="leadership-copy">
+            <div className="section-label"><span>02</span> Leadership</div>
+            <p className="leadership-role">Managing Director</p>
+            <h2>Casey <em>Cheng.</em></h2>
+            <p className="leadership-bio">
+              With more than 40 years of experience behind the company, Casey
+              Cheng helps guide Iklaniaga&apos;s trusted approach to designing,
+              building, and installing signage.
+            </p>
+            <div className="leadership-signoff">
+              <span aria-hidden="true">CC</span>
+              <p><strong>Casey Cheng</strong><br />Iklaniaga Corporation</p>
+            </div>
+          </div>
+        </section>
+
         <section className="services-section" id="services">
           <div className="section-wrap">
             <div className="services-heading">
               <div>
-                <div className="section-label"><span>02</span> Signage solutions</div>
+                <div className="section-label"><span>03</span> Signage solutions</div>
                 <h2>From skyline<br />to <em>storefront.</em></h2>
               </div>
               <p>
@@ -475,7 +527,7 @@ export default function App() {
           <div className="section-wrap">
             <div className="projects-heading">
               <div>
-                <div className="section-label"><span>03</span> Selected work</div>
+                <div className="section-label"><span>04</span> Selected work</div>
                 <h2>Made to be seen.<br /><em>Built to last.</em></h2>
               </div>
               <p>
@@ -518,6 +570,9 @@ export default function App() {
                       loading="lazy"
                       decoding="async"
                     />
+                    <span className="project-watermark" aria-hidden="true">
+                      Iklaniaga Corporation Sdn Bhd
+                    </span>
                   </a>
                   <h3>{project.title}</h3>
                 </article>
@@ -528,7 +583,7 @@ export default function App() {
 
         <section className="clients-section" id="clients">
           <div className="section-wrap">
-            <div className="section-label"><span>04</span> Client industries</div>
+            <div className="section-label"><span>05</span> Client industries</div>
             <div className="clients-heading">
               <h2>Trusted across<br /><em>industries.</em></h2>
               <p>Brands and organizations we&apos;ve helped bring into view.</p>
@@ -554,7 +609,7 @@ export default function App() {
             <span className="orbit-tag tag-three">Grow</span>
           </div>
           <div className="approach-copy">
-            <div className="section-label"><span>05</span> How we work</div>
+            <div className="section-label"><span>06</span> How we work</div>
             <h2>Good partnerships<br />start with <em>listening.</em></h2>
             <p>
               Every business has its own story. We take time to understand
@@ -569,7 +624,7 @@ export default function App() {
 
         <section className="contact-section" id="contact">
           <div className="contact-inner">
-            <div className="section-label"><span>06</span> Start something good</div>
+            <div className="section-label"><span>07</span> Start something good</div>
             <h2>Your next chapter<br />starts with <em>hello.</em></h2>
             <p>
               Tell us where you want to go. We&apos;ll help you find a way forward.
