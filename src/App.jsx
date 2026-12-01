@@ -1,95 +1,340 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const services = [
   {
     number: '01',
     icon: '↗',
-    title: 'Business growth',
+    title: 'Outdoor advertising',
     description:
-      'Find the right opportunities, make confident decisions, and move your business into its next chapter.',
+      'High-visibility formats designed to make an impact across roads, developments and open spaces.',
+    items: ['Unipoles', 'Billboards', 'Hoarding banners', 'Giant banners', 'Mesh vinyl'],
   },
   {
     number: '02',
-    icon: '⌘',
-    title: 'Strategic partnerships',
+    icon: '▦',
+    title: 'Building & property',
     description:
-      'Build valuable relationships with the people and organizations that help your business thrive.',
+      'Distinctive signage that gives properties a strong identity and helps visitors find their way.',
+    items: [
+      'Shop-lot signage',
+      'Hilltop & entrance statement signage',
+      'Rooftop signage',
+      'OHB & parapet signs',
+      'Building sales gallery signage',
+    ],
   },
   {
     number: '03',
-    icon: '◈',
-    title: 'Market connections',
+    icon: '⌖',
+    title: 'Retail & wayfinding',
     description:
-      'Bring your products, services, and ideas closer to the customers who need them.',
-  },
-]
-
-const projects = [
-  {
-    number: '01',
-    category: 'Growth strategy',
-    title: 'Opening a new path to market',
-    description:
-      'A focused expansion plan connecting a growing business with its next market opportunity.',
-    visual: 'market',
-  },
-  {
-    number: '02',
-    category: 'Digital commerce',
-    title: 'A clearer way to do business online',
-    description:
-      'A more connected digital experience designed to make it easier for customers to discover and engage.',
-    visual: 'commerce',
-  },
-  {
-    number: '03',
-    category: 'Strategic partnerships',
-    title: 'Bringing the right partners together',
-    description:
-      'A partnership program built around shared goals, stronger relationships, and new possibilities.',
-    visual: 'partnership',
+      'Clear, well-finished signs that help customers recognize, navigate and engage with a place.',
+    items: ['Box-up lettering', 'Directional signs', 'Buntings'],
   },
   {
     number: '04',
-    category: 'Brand development',
-    title: 'A brand ready for its next chapter',
+    icon: '◈',
+    title: 'Exhibitions & events',
     description:
-      'A more focused business story and market position to support the next stage of growth.',
-    visual: 'brand',
+      'Flexible display solutions for exhibitions, launches and events of every size.',
+    items: ['Exhibition rod systems', 'Exhibition posters'],
   },
 ]
+
+const contactEmail = 'iklaniagacorp@gmail.com'
+const contactPhone = '+60123773178'
+
+const galleryCategories = [
+  { id: 'all', label: 'All work' },
+  { id: 'outdoor', label: 'Outdoor advertising' },
+  { id: 'property', label: 'Building & property' },
+  { id: 'wayfinding', label: 'Retail & wayfinding' },
+  { id: 'exhibitions', label: 'Exhibitions & events' },
+]
+
+const projects = [
+  { title: 'Unipole', category: 'outdoor', image: '01-unipole.png' },
+  { title: 'Hoarding banner', category: 'outdoor', image: '02-hoarding-banner.png' },
+  { title: 'Hoarding banner', category: 'outdoor', image: '03-hoarding-banner.png' },
+  { title: 'Bunting', category: 'outdoor', image: '04-bunting.png' },
+  { title: 'Bunting', category: 'outdoor', image: '05-bunting.png' },
+  { title: 'Bunting', category: 'outdoor', image: '06-bunting.png' },
+  { title: 'Shop-lot signage', category: 'property', image: '07-shop-lot-signage.png' },
+  { title: 'Shop-lot signage', category: 'property', image: '08-shop-lot-signage.png' },
+  { title: 'Shop-lot signage', category: 'property', image: '09-shop-lot-signage.png' },
+  { title: 'Billboard', category: 'outdoor', image: '10-billboard.png' },
+  { title: 'Billboard', category: 'outdoor', image: '11-billboard.png' },
+  { title: 'Billboard', category: 'outdoor', image: '12-billboard.png' },
+  { title: 'Box-up lettering', category: 'wayfinding', image: '13-box-up-lettering.png' },
+  { title: 'Box-up lettering', category: 'wayfinding', image: '14-box-up-lettering.png' },
+  { title: 'Box-up lettering', category: 'wayfinding', image: '15-box-up-lettering.png' },
+  { title: 'Box-up lettering', category: 'wayfinding', image: '16-box-up-lettering.png' },
+  { title: 'Directional sign', category: 'wayfinding', image: '17-directional-sign.png' },
+  { title: 'Directional sign', category: 'wayfinding', image: '18-directional-sign.png' },
+  { title: 'Directional sign', category: 'wayfinding', image: '19-directional-sign.png' },
+  { title: 'Directional sign', category: 'wayfinding', image: '20-directional-sign.png' },
+  { title: 'Exhibition rod systems', category: 'exhibitions', image: '21-exhibition-rod-systems.png' },
+  { title: 'Exhibition posters', category: 'exhibitions', image: '22-exhibition-posters.png' },
+  { title: 'Giant banner', category: 'outdoor', image: '23-giant-banner.png' },
+  { title: 'Giant banner', category: 'outdoor', image: '24-giant-banner.png' },
+  { title: 'Giant banner', category: 'outdoor', image: '25-giant-banner.png' },
+  { title: 'Hilltop & entrance statement', category: 'property', image: '26-hilltop-entrance.png' },
+  { title: 'Hilltop & entrance statement', category: 'property', image: '27-hilltop-entrance.png' },
+  { title: 'Mesh vinyl', category: 'outdoor', image: '28-mesh-vinyl.png' },
+  { title: 'OHB & parapet sign', category: 'property', image: '29-ohb-parapet-sign.png' },
+  { title: 'Rooftop signage', category: 'property', image: '30-rooftop-signage.png' },
+  { title: 'Building sales gallery', category: 'property', image: '31-sales-gallery.png' },
+]
+
+const clientIndustries = [
+  {
+    title: 'Property & construction',
+    logos: [
+      ['Masteron', 'masteron'],
+      ['Bolton Group', 'bolton-group'],
+      ['MKH Berhad', 'mkh-berhad'],
+      ['Prinsiptek', 'prinsiptek'],
+      ['Kemayan Heights', 'kemayan-heights'],
+      ['MCT', 'mct'],
+      ['The Mines', 'the-mines'],
+      ['Fajarbaru Builder Group', 'fajarbaru'],
+      ['Sunway', 'sunway'],
+      ['Sunway SPK', 'sunway-spk'],
+      ['Tanco Holdings', 'tanco'],
+      ['IJM', 'ijm'],
+      ['SP Setia', 'sp-setia'],
+      ['Low Yat Group', 'low-yat-group'],
+      ['MK Land', 'mk-land'],
+      ['EcoWorld', 'ecoworld'],
+      ['Berjaya Times Square', 'berjaya-times-square'],
+      ['Malton', 'malton'],
+      ['Setia Haruman', 'setia-haruman'],
+      ['Country View', 'country-view'],
+      ['WCT', 'wct'],
+      ['Tropicana', 'tropicana'],
+      ['Tan & Tan', 'tan-tan'],
+      ['RBLand', 'rbland'],
+      ['Setia EcoHill', 'setia-ecohill'],
+      ['IREKA', 'ireka'],
+    ],
+  },
+  {
+    title: 'Finance & insurance',
+    logos: [
+      ['Alliance Bank', 'alliance-bank'],
+      ['Allianz', 'allianz'],
+      ['AXA', 'axa'],
+      ['MBF', 'mbf'],
+      ['Visa', 'visa'],
+    ],
+  },
+  {
+    title: 'Education, healthcare & wellness',
+    logos: [
+      ['ACMAR International & Private Schools', 'acmar-schools'],
+      ['Rafflesia International & Private Schools', 'rafflesia-schools'],
+      ['Qualitas Health', 'qualitas-health'],
+      ['Adonis Beauty Studio', 'adonis'],
+      ['Herbalife Nutrition', 'herbalife'],
+    ],
+  },
+  {
+    title: 'Retail, food & lifestyle',
+    logos: [
+      ['AEON', 'aeon'],
+      ['Ayam A1', 'ayam-a1'],
+      ['Amalan Setar', 'amalan-setar'],
+      ['Econsave', 'econsave'],
+      ["Gulati's", 'gulatis'],
+      ['MK Curtain', 'mk-curtain'],
+      ['Johnnie Walker', 'johnnie-walker'],
+      ['Sure-Max', 'sure-max'],
+    ],
+  },
+  {
+    title: 'Hospitality, leisure & tourism',
+    logos: [
+      ['Berjaya', 'berjaya'],
+      ['SIM Leisure Group', 'sim-leisure'],
+      ['Swiss-Garden', 'swiss-garden'],
+      ['Holiday Villa', 'holiday-villa'],
+      ['Langkawi Fair', 'langkawi-fair'],
+      ['Palm Springs', 'palm-springs'],
+    ],
+  },
+  {
+    title: 'Media, industry & utilities',
+    logos: [
+      ['Big Tree', 'big-tree'],
+      ['Seni Jaya', 'seni-jaya'],
+      ['Alloy Advertising', 'alloy-advertising'],
+      ['Heidelberg', 'heidelberg'],
+      ['Tenaga Nasional', 'tenaga-nasional'],
+      ['U1', 'u1'],
+      ['Lion Group', 'lion-group'],
+      ['UMW', 'umw'],
+    ],
+  },
+]
+
+const clientLogoFiles = {
+  'acmar-schools': 'acmar-internation-school-logo.jpg',
+  aeon: 'Eon-Logo.jpeg',
+  'alliance-bank': 'alliance-bank-logo.jpg',
+  allianz: 'allianz-logo.png',
+  'amalan-setar': 'amalansetar-logo.png',
+  adonis: 'adonis-logo.jpg',
+  axa: 'axa-logo.jpg',
+  'ayam-a1': 'ayam-a1-logo.gif',
+  berjaya: 'berjaya-logo.png',
+  'big-tree': 'big-tree-logo.svg',
+  'bolton-group': 'bolton-logo.png',
+  'country-view': 'country-view-logo.jpg',
+  econsave: 'econsave-logo.png',
+  ecoworld: 'ecoworld-logo.png',
+  fajarbaru: 'fajarbaru-logo.png',
+  gulatis: 'gulatis-logo.jpg',
+  heidelberg: 'heidelberg-logo.png',
+  herbalife: 'herbalife-logo.png',
+  'holiday-villa': 'holiday-villa-logo.png',
+  ijm: 'ijm-logo.png',
+  ireka: 'ireka-logo.jpg',
+  'johnnie-walker': 'johnny-walker-logo.svg',
+  'kemayan-heights': 'kemayan-heights-logo.png',
+  'langkawi-fair': 'langkawi fair logo.png',
+  'lion-group': 'lion-group-logo.png',
+  'low-yat-group': 'low-yat-logo.jpg',
+  malton: 'malton-logo.png',
+  masteron: 'masteron-logo.png',
+  mbf: 'mbf-logo.jpg',
+  'mk-curtain': 'MK-Curtain-Logo.png',
+  'mk-land': 'mk-land-logo.jpg',
+  'mkh-berhad': 'mkh-logo.jpg',
+  'prinsiptek': 'prinsiptek-logo.jpg',
+  'qualitas-health': 'qualitas-logo.png',
+  'rafflesia-schools': 'rafflesia-logo.jpg',
+  rbland: 'rb-land-logo.png',
+  'seni-jaya': 'seni-jaya-logo.png',
+  'setia-ecohill': 'setia-ecohill-logo.jpg',
+  'setia-haruman': 'setia-haruman-logo.jpg',
+  'sp-setia': 'setia-logo.png',
+  'sim-leisure': 'sim-leisure-group-logo.jpg',
+  sunway: 'sunway-logo.png',
+  'swiss-garden': 'swiss-garden-logo.jpg',
+  'tan-tan': 'tan-and-tan-logo.png',
+  tanco: 'tanco-logo.png',
+  'tenaga-nasional': 'tenaga-nasional-logo.jpg',
+  'the-mines': 'the-mines-logo.png',
+  tropicana: 'tropicana-logo.jpg',
+  umw: 'umw-logo.jpg',
+  visa: 'visa-logo.svg',
+  wct: 'wct-logo.png',
+}
 
 function ArrowIcon({ diagonal = false }) {
   return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>
 }
 
+function ClientCarousel({ industry }) {
+  const trackRef = useRef(null)
+  const [isHovered, setIsHovered] = useState(false)
+  const [hasFocus, setHasFocus] = useState(false)
+
+  const scrollLogos = (direction) => {
+    const track = trackRef.current
+    if (!track) return
+    track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: 'smooth' })
+  }
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track || isHovered || hasFocus || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === 'hidden') return
+
+      const card = track.querySelector('.client-logo-card')
+      const maxScroll = track.scrollWidth - track.clientWidth
+      if (!card || maxScroll <= 1) return
+
+      const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0
+      const step = card.getBoundingClientRect().width + gap
+      const nextScroll = track.scrollLeft >= maxScroll - 1
+        ? 0
+        : Math.min(track.scrollLeft + step, maxScroll)
+
+      track.scrollTo({ left: nextScroll, behavior: 'smooth' })
+    }, 3000)
+
+    return () => window.clearInterval(interval)
+  }, [hasFocus, isHovered])
+
+  return (
+    <div
+      className="client-industry"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setHasFocus(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false)
+      }}
+    >
+      <div className="client-industry-heading">
+        <h3>{industry.title}</h3>
+        <div className="client-carousel-controls" aria-label={`${industry.title} carousel controls`}>
+          <button type="button" aria-label={`Previous ${industry.title} logos`} onClick={() => scrollLogos(-1)}>
+            <span aria-hidden="true">←</span>
+          </button>
+          <button type="button" aria-label={`Next ${industry.title} logos`} onClick={() => scrollLogos(1)}>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+      <div
+        className="client-logo-track"
+        ref={trackRef}
+        role="region"
+        aria-label={`${industry.title} client logos`}
+        aria-roledescription="carousel"
+        tabIndex={0}
+      >
+        {industry.logos.map(([name, file]) => {
+          const imageFile = clientLogoFiles[file]
+
+          return (
+            <article className={`client-logo-card${imageFile ? '' : ' client-logo-card-wordmark'}`} key={file}>
+              {imageFile ? (
+                <>
+                  <div className="client-logo-image">
+                    <img src={`/client-logo/${encodeURIComponent(imageFile)}`} alt="" loading="lazy" />
+                  </div>
+                  <span className="client-logo-label">{name}</span>
+                </>
+              ) : (
+                <div className="client-logo-wordmark">{name}</div>
+              )}
+            </article>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeProject, setActiveProject] = useState(0)
-  const projectsTrack = useRef(null)
+  const [activeGalleryCategory, setActiveGalleryCategory] = useState('all')
 
   const closeMenu = () => setMenuOpen(false)
-  const goToProject = (index) => {
-    const track = projectsTrack.current
-    if (!track) return
-    const nextIndex = (index + projects.length) % projects.length
-    track.scrollTo({ left: track.clientWidth * nextIndex, behavior: 'smooth' })
-    setActiveProject(nextIndex)
-  }
-  const updateActiveProject = () => {
-    const track = projectsTrack.current
-    if (!track?.clientWidth) return
-    setActiveProject(
-      Math.min(projects.length - 1, Math.round(track.scrollLeft / track.clientWidth)),
-    )
-  }
+  const visibleProjects = activeGalleryCategory === 'all'
+    ? projects
+    : projects.filter((project) => project.category === activeGalleryCategory)
 
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="Ikalaniaga home">
-          <span className="brand-symbol">i</span>
-          <span>ikalaniaga<span className="brand-period">.</span></span>
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Iklaniaga home">
+          <img className="brand-logo" src="/ikalaniaga-logo.svg" alt="Iklaniaga Corporation Sdn Bhd" />
         </a>
 
         <button
@@ -107,6 +352,7 @@ export default function App() {
           <a href="#about" onClick={closeMenu}>About us</a>
           <a href="#services" onClick={closeMenu}>What we do</a>
           <a href="#projects" onClick={closeMenu}>Projects</a>
+          <a href="#clients" onClick={closeMenu}>Clients</a>
           <a href="#approach" onClick={closeMenu}>Our approach</a>
           <a className="nav-cta" href="#contact" onClick={closeMenu}>
             Let&apos;s talk <ArrowIcon diagonal />
@@ -117,8 +363,12 @@ export default function App() {
       <main>
         <section className="hero" id="home">
           <div className="hero-copy">
-            <div className="eyebrow"><span /> Business, moving forward</div>
-            <h1>Good business<br />moves <em>together.</em></h1>
+            <div className="eyebrow"><span /> The Iklaniaga promise</div>
+            <h1>Always Deliver More<br />Than <em>Expected.</em></h1>
+            <p className="hero-attribution">
+              — Larry Page<br />
+              <span>Co-founder of Google</span>
+            </p>
             <p className="hero-description">
               We connect ambition with opportunity—helping businesses build
               meaningful relationships and create lasting growth.
@@ -127,7 +377,7 @@ export default function App() {
               <a className="button button-dark" href="#contact">
                 Start a conversation <ArrowIcon />
               </a>
-              <a className="text-link" href="#about">Discover Ikalaniaga</a>
+              <a className="text-link" href="#about">Discover Iklaniaga</a>
             </div>
             <div className="hero-note">
               <span className="note-avatars" aria-hidden="true">
@@ -142,7 +392,7 @@ export default function App() {
             <div className="art-orbit orbit-two" />
             <div className="art-sun" />
             <div className="art-card card-main">
-              <div className="card-topline"><span>IKALANIAGA / 01</span><span>✳</span></div>
+              <div className="card-topline"><span>IKLANIAGA / 01</span><span>✳</span></div>
               <div className="growth-graphic">
                 <span className="graph-line line-one" />
                 <span className="graph-line line-two" />
@@ -169,14 +419,18 @@ export default function App() {
         </section>
 
         <section className="intro section-wrap" id="about">
-          <div className="section-label"><span>01</span> A better way forward</div>
+          <div className="section-label"><span>01</span> About Iklaniaga</div>
           <div className="intro-content">
-            <h2>Business is personal.<br /><span>Let&apos;s make it meaningful.</span></h2>
+            <h2>Built on experience.<br /><span>Made to be seen.</span></h2>
             <div className="intro-aside">
               <p>
-                At Ikalaniaga, we believe progress happens when the right people
-                connect. We bring businesses and opportunities closer—so good
-                ideas can go further.
+                With more than 20 years in Kuala Lumpur&apos;s advertising industry,
+                Iklaniaga Corporation Sdn Bhd delivers signage projects from
+                design and engineering drawings through supply, construction,
+                and installation. From commercial billboards and unipoles to
+                overhead-bridge, digital LED, and traditional signage, our
+                committed team brings trusted, reliable service and a focus on
+                lasting client relationships to every project.
               </p>
               <a className="underlined-link" href="#approach">Get to know us <ArrowIcon /></a>
             </div>
@@ -187,21 +441,28 @@ export default function App() {
           <div className="section-wrap">
             <div className="services-heading">
               <div>
-                <div className="section-label"><span>02</span> What we do</div>
-                <h2>Make your next move<br /><em>your best one.</em></h2>
+                <div className="section-label"><span>02</span> Signage solutions</div>
+                <h2>From skyline<br />to <em>storefront.</em></h2>
               </div>
-              <p>Thoughtful support and useful connections to help turn your business goals into real momentum.</p>
+              <p>
+                From design and engineering drawings to supply, build and installation,
+                we deliver signage for every scale and setting.
+              </p>
             </div>
             <div className="service-grid">
               {services.map((service) => (
                 <article className="service-card" key={service.number}>
                   <div className="service-card-top">
                     <span className="service-number">{service.number}</span>
-                    <span className="service-icon">{service.icon}</span>
+                    <span className="service-icon" aria-hidden="true">{service.icon}</span>
                   </div>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
-                  <a href="#contact" aria-label={`Learn about ${service.title}`}>
+                  <ul className="service-list">
+                    {service.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <a className="service-card-link" href="#contact" aria-label={`Discuss ${service.title.toLowerCase()} signage`}>
+                    Discuss a project
                     <ArrowIcon diagonal />
                   </a>
                 </article>
@@ -215,82 +476,67 @@ export default function App() {
             <div className="projects-heading">
               <div>
                 <div className="section-label"><span>03</span> Selected work</div>
-                <h2>Completed projects.<br /><em>Lasting progress.</em></h2>
+                <h2>Made to be seen.<br /><em>Built to last.</em></h2>
               </div>
-              <div className="carousel-controls" aria-label="Project carousel controls">
-                <button
-                  type="button"
-                  aria-label="Previous project"
-                  onClick={() => goToProject(activeProject - 1)}
-                >
-                  <span aria-hidden="true">←</span>
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next project"
-                  onClick={() => goToProject(activeProject + 1)}
-                >
-                  <span aria-hidden="true">→</span>
-                </button>
-              </div>
+              <p>
+                Explore examples of our signage work, from high-impact outdoor
+                advertising to detailed building and wayfinding signs.
+              </p>
             </div>
 
-            <div
-              className="projects-track"
-              ref={projectsTrack}
-              onScroll={updateActiveProject}
-              role="region"
-              aria-label="Completed projects carousel"
-              aria-roledescription="carousel"
-            >
-              {projects.map((project, index) => (
-                <article
-                  className="project-slide"
-                  key={project.number}
-                  role="group"
-                  aria-label={`${index + 1} of ${projects.length}: ${project.title}`}
-                  aria-roledescription="slide"
+            <div className="gallery-filters" role="group" aria-label="Filter project examples">
+              {galleryCategories.map((category) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  className={activeGalleryCategory === category.id ? 'is-active' : ''}
+                  aria-pressed={activeGalleryCategory === category.id}
+                  onClick={() => setActiveGalleryCategory(category.id)}
                 >
-                  <div className={`project-cover cover-${project.visual}`} aria-hidden="true">
-                    <span className="cover-kicker">IKALANIAGA / {project.number}</span>
-                    <span className="cover-orbit orbit-a" />
-                    <span className="cover-orbit orbit-b" />
-                    <span className="cover-shape shape-a" />
-                    <span className="cover-shape shape-b" />
-                    <span className="cover-word">{project.category}</span>
-                    <span className="cover-caption">IDEAS INTO IMPACT</span>
-                  </div>
-                  <div className="project-details">
-                    <div className="project-meta">
-                      <span>{project.category}</span>
-                      <span className="completed-label"><i /> Completed</span>
-                    </div>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <a href="#contact" className="project-link">
-                      Discuss a similar project <ArrowIcon diagonal />
-                    </a>
-                  </div>
-                </article>
+                  {category.label}
+                </button>
               ))}
             </div>
 
-            <div className="carousel-footer">
-              <div className="carousel-dots" aria-label="Choose a project">
-                {projects.map((project, index) => (
-                  <button
-                    key={project.number}
-                    type="button"
-                    className={activeProject === index ? 'is-active' : ''}
-                    aria-label={`Show project ${index + 1}: ${project.title}`}
-                    aria-current={activeProject === index ? 'true' : undefined}
-                    onClick={() => goToProject(index)}
-                  />
-                ))}
-              </div>
-              <span className="carousel-count">
-                {String(activeProject + 1).padStart(2, '0')} <i /> {String(projects.length).padStart(2, '0')}
-              </span>
+            <p className="gallery-count" aria-live="polite">
+              Showing {visibleProjects.length} {visibleProjects.length === 1 ? 'example' : 'examples'}
+            </p>
+
+            <div className="project-gallery">
+              {visibleProjects.map((project) => (
+                <article className="project-card" key={project.image}>
+                  <a
+                    className="project-image-link"
+                    href={`/project-gallery/${project.image}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open full-size ${project.title} examples`}
+                  >
+                    <img
+                      src={`/project-gallery/${project.image}`}
+                      alt={`${project.title} project examples`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                  <h3>{project.title}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="clients-section" id="clients">
+          <div className="section-wrap">
+            <div className="section-label"><span>04</span> Client industries</div>
+            <div className="clients-heading">
+              <h2>Trusted across<br /><em>industries.</em></h2>
+              <p>Brands and organizations we&apos;ve helped bring into view.</p>
+            </div>
+            <div className="client-industries">
+              {clientIndustries.map((industry) => (
+                <ClientCarousel key={industry.title} industry={industry} />
+              ))}
             </div>
           </div>
         </section>
@@ -308,7 +554,7 @@ export default function App() {
             <span className="orbit-tag tag-three">Grow</span>
           </div>
           <div className="approach-copy">
-            <div className="section-label"><span>04</span> How we work</div>
+            <div className="section-label"><span>05</span> How we work</div>
             <h2>Good partnerships<br />start with <em>listening.</em></h2>
             <p>
               Every business has its own story. We take time to understand
@@ -323,12 +569,25 @@ export default function App() {
 
         <section className="contact-section" id="contact">
           <div className="contact-inner">
-            <div className="section-label"><span>05</span> Start something good</div>
+            <div className="section-label"><span>06</span> Start something good</div>
             <h2>Your next chapter<br />starts with <em>hello.</em></h2>
-            <p>Tell us where you want to go. We&apos;ll help you find a way forward.</p>
-            <a className="button button-light" href="mailto:hello@ikalaniaga.com">
+            <p>
+              Tell us where you want to go. We&apos;ll help you find a way forward.
+              Email us at{' '}
+              <a className="contact-method-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+              {' '}or call{' '}
+              <a className="contact-method-link" href={`tel:${contactPhone}`}>{contactPhone}</a>.
+            </p>
+            <a className="button button-light" href={`mailto:${contactEmail}`}>
               Get in touch <ArrowIcon diagonal />
             </a>
+            <blockquote className="closing-quote">
+              <p>“Quality means doing it right, even when no one is watching.”</p>
+              <footer>
+                <cite>Henry Ford</cite>
+                <span>Founder of the Ford Motor Company</span>
+              </footer>
+            </blockquote>
             <span className="contact-decoration decoration-one">✳</span>
             <span className="contact-decoration decoration-two">✳</span>
           </div>
@@ -337,11 +596,10 @@ export default function App() {
 
       <footer className="site-footer">
         <a className="brand footer-brand" href="#home">
-          <span className="brand-symbol">i</span>
-          <span>ikalaniaga<span className="brand-period">.</span></span>
+          <img className="brand-logo" src="/ikalaniaga-logo.svg" alt="Iklaniaga Corporation Sdn Bhd" />
         </a>
         <p>Building better business, together.</p>
-        <span className="copyright">© {new Date().getFullYear()} Ikalaniaga. All rights reserved.</span>
+        <span className="copyright">© {new Date().getFullYear()} Iklaniaga. All rights reserved.</span>
       </footer>
     </>
   )
